@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Daily Earth Newsletter</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      text-align: center;
+      padding: 50px;
+    }
+
+    .card {
+      background: #1e293b;
+      padding: 30px;
+      border-radius: 12px;
+      max-width: 700px;
+      margin: auto;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+
+    h1 {
+      color: #22c55e;
+    }
+
+    p {
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 20px;
+      font-size: 16px;
+      background: #22c55e;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      color: black;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #16a34a;
+    }
+
+    #result {
+      margin-top: 25px;
+      font-size: 20px;
+      color: #facc15;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h1>Government to Replace All National Park Grass with High-End AstroTurf to Save Water</h1>
+
+    <p>
+      The Department of the Interior announced today that all National Park grasslands 
+      will be swapped for high-end synthetic AstroTurf to combat drought. Officials 
+      claim the "Eco-Emerald" initiative will save billions of gallons of water while 
+      ensuring a "camera-ready" neon green landscape year-round.
+    </p>
+
+    <p>
+      Wildlife will reportedly be transitioned to a new diet of fortified rubber pellets 
+      to prevent grazing on the new plastic plains.
+    </p>
+
+    <button onclick="reveal()">Click to know more</button>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    // Convert number to 1st, 2nd, 3rd...
+    function getOrdinal(n) {
+      let s = ["th", "st", "nd", "rd"],
+          v = n % 100;
+      return n + (s[(v - 20) % 10] || s[v] || s[0]);
+    }
+
+    // Global visitor counter using CountAPI
+    async function reveal() {
+      try {
+        const res = await fetch("https://api.countapi.xyz/hit/eco-emerald-news-2026/visits");
+        const data = await res.json();
+
+        document.getElementById("result").innerHTML =
+          "🎉 Happy APRIL FOOLS DAY 2026! 🎉<br><br>You are the <b>" +
+          getOrdinal(data.value) +
+          "</b> visitor!";
+      } catch (error) {
+        document.getElementById("result").innerHTML =
+          "🎉 Happy APRIL FOOLS DAY 2026! 🎉<br><br>(Visitor count unavailable 😅)";
+      }
+    }
+  </script>
+
+</body>
+</html>
